@@ -1,0 +1,2373 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ทุ่งดอกไม้จดหมายรัก — Little Pig &amp; Black Cat Meadow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Krub:wght@400;500;600&family=Mali:ital,wght@0,400;0,600;0,700;1,400&family=Pattaya&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --ink: #3e2f28;
+      --ink-soft: #6e5a4f;
+      --paper-cream: #fdf8ef;
+      --meadow-light: #dff0d8;
+      --meadow-mid: #b8dcab;
+      --meadow-deep: #8ec182;
+      --sky-top: #dceef7;
+      --sky-bottom: #f6efe2;
+      --accent-rose: #e07a88;
+      --accent-plum: #564d65;
+      --shadow-paper: 0 10px 26px rgba(62, 47, 40, 0.14);
+      --font-hand: 'Mali', cursive, sans-serif;
+      --font-charm: 'Pattaya', 'Mali', cursive, sans-serif;
+      --font-body: 'Krub', 'Mali', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--font-hand);
+      color: var(--ink);
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 62%, var(--meadow-light) 100%);
+    }
+
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 95;
+      opacity: 0.24;
+      background-image:
+        radial-gradient(rgba(110, 90, 79, 0.22) 0.7px, transparent 0.7px),
+        radial-gradient(rgba(224, 122, 136, 0.12) 0.8px, transparent 0.8px);
+      background-size: 18px 18px, 29px 29px;
+      background-position: 0 0, 11px 14px;
+      mix-blend-mode: multiply;
+    }
+
+    .sky-layer {
+      position: fixed;
+      inset: 0 0 38% 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .sun-disc {
+      position: absolute;
+      top: 44px;
+      right: 9%;
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 38%, #fffdf5 0%, #ffe699 58%, rgba(255, 220, 130, 0.25) 100%);
+      box-shadow: 0 0 36px rgba(255, 224, 138, 0.65);
+    }
+
+    .paper-cloud {
+      position: absolute;
+      background: #fffdf9;
+      border: 2px solid rgba(62, 47, 40, 0.22);
+      border-radius: 999px;
+      box-shadow: 0 6px 14px rgba(62, 47, 40, 0.08);
+      animation: driftCloud linear infinite;
+    }
+
+    .paper-cloud::before,
+    .paper-cloud::after {
+      content: "";
+      position: absolute;
+      background: #fffdf9;
+      border-radius: 50%;
+      border-top: 2px solid rgba(62, 47, 40, 0.22);
+    }
+
+    .paper-cloud.c1 {
+      width: 132px;
+      height: 40px;
+      top: 72px;
+      left: -160px;
+      animation-duration: 64s;
+    }
+    .paper-cloud.c1::before {
+      width: 54px;
+      height: 54px;
+      top: -24px;
+      left: 20px;
+      border-left: 2px solid rgba(62, 47, 40, 0.22);
+    }
+    .paper-cloud.c1::after {
+      width: 42px;
+      height: 42px;
+      top: -17px;
+      right: 22px;
+      border-right: 2px solid rgba(62, 47, 40, 0.22);
+    }
+
+    .paper-cloud.c2 {
+      width: 105px;
+      height: 32px;
+      top: 126px;
+      left: -130px;
+      opacity: 0.9;
+      animation-duration: 82s;
+      animation-delay: -26s;
+    }
+    .paper-cloud.c2::before {
+      width: 42px;
+      height: 42px;
+      top: -19px;
+      left: 16px;
+    }
+    .paper-cloud.c2::after {
+      width: 34px;
+      height: 34px;
+      top: -14px;
+      right: 16px;
+    }
+
+    @keyframes driftCloud {
+      from { transform: translateX(0); }
+      to { transform: translateX(calc(100vw + 280px)); }
+    }
+
+    .meadow-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .hill {
+      position: absolute;
+      left: -8%;
+      width: 116%;
+      pointer-events: none;
+      border-top: 2.5px solid rgba(62, 47, 40, 0.24);
+    }
+
+    .hill-back {
+      bottom: 24%;
+      height: 34%;
+      border-radius: 56% 44% 0 0 / 72% 68% 0 0;
+      background: linear-gradient(180deg, #cbe7c2 0%, #add4a3 100%);
+      z-index: 2;
+    }
+
+    .hill-mid {
+      bottom: 10%;
+      height: 32%;
+      border-radius: 42% 58% 0 0 / 64% 74% 0 0;
+      background: linear-gradient(180deg, #b0dc9e 0%, #8ec27b 100%);
+      box-shadow: inset 0 8px 18px rgba(255, 255, 255, 0.35);
+      z-index: 3;
+    }
+
+    .hill-front {
+      bottom: -6%;
+      height: 28%;
+      border-radius: 52% 48% 0 0 / 58% 54% 0 0;
+      background: linear-gradient(180deg, #98ca82 0%, #76ad62 100%);
+      box-shadow: inset 0 10px 22px rgba(255, 255, 255, 0.28);
+      z-index: 4;
+    }
+
+    .scenery-layer,
+    .characters-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .scenery-layer {
+      z-index: 5;
+    }
+
+    .characters-layer {
+      z-index: 10;
+    }
+
+    .paper-flower {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      pointer-events: none;
+    }
+
+    .letter-critter {
+      position: absolute;
+      transform: translate(-50%, -94%);
+      cursor: pointer;
+      pointer-events: auto;
+      outline: none;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease;
+    }
+
+    .letter-critter:hover,
+    .letter-critter:focus-visible {
+      transform: translate(-50%, -100%) scale(1.1);
+      z-index: 60 !important;
+    }
+
+    .letter-critter {
+      background: transparent;
+      border: none;
+      padding: 0;
+    }
+
+    .letter-critter svg {
+      display: block;
+      overflow: visible;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      filter: drop-shadow(0 7px 9px rgba(62, 47, 40, 0.2));
+    }
+
+    .critter-badge {
+      position: absolute;
+      bottom: calc(100% + 4px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      background: #fffdf8;
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 4px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 5px 12px rgba(62, 47, 40, 0.16);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .letter-critter:hover .critter-badge,
+    .letter-critter:focus-visible .critter-badge {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .critter-badge .tag-type {
+      display: inline-block;
+      margin-right: 5px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 10px;
+    }
+
+    .critter-badge .tag-pig {
+      background: #ffe1e6;
+      color: #9e3b4b;
+    }
+
+    .critter-badge .tag-cat {
+      background: #e3e0ec;
+      color: #3d354d;
+    }
+
+    .top-hud {
+      position: fixed;
+      top: 16px;
+      left: 18px;
+      right: 18px;
+      z-index: 40;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      pointer-events: none;
+    }
+
+    .brand-pill {
+      pointer-events: auto;
+      background: rgba(253, 248, 239, 0.92);
+      border: 2.5px solid var(--ink);
+      border-radius: 22px;
+      padding: 10px 18px;
+      box-shadow: var(--shadow-paper);
+      backdrop-filter: blur(6px);
+    }
+
+    .brand-pill h1 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-pill p {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      font-family: var(--font-body);
+    }
+
+    .hud-actions {
+      pointer-events: auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .btn-paper {
+      font-family: var(--font-hand);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      background: #fffdf8;
+      border: 2.5px solid var(--ink);
+      border-radius: 16px;
+      padding: 8px 14px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--ink);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-paper:hover {
+      background: #fff6e5;
+      transform: translateY(-1px);
+    }
+
+    .btn-paper:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+
+    .btn-primary {
+      background: #ffd9e0;
+    }
+
+    .btn-primary:hover {
+      background: #ffc7d2;
+    }
+
+    .bottom-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(253, 248, 239, 0.92);
+      border: 2.5px solid var(--ink);
+      border-radius: 24px;
+      padding: 8px 14px;
+      box-shadow: var(--shadow-paper);
+      max-width: calc(100vw - 24px);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .room-badge {
+      font-size: 13px;
+      color: var(--ink-soft);
+      padding: 0 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #48a868;
+      box-shadow: 0 0 0 3px rgba(72, 168, 104, 0.25);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(54, 41, 35, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--paper-cream);
+      border: 3px solid var(--ink);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 18px 44px rgba(42, 30, 24, 0.28);
+      animation: popIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px dashed rgba(62, 47, 40, 0.22);
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 21px;
+    }
+
+    .close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      background: #fffdf8;
+      font-family: var(--font-hand);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+    }
+
+    .close-btn:hover {
+      background: #ffe3e8;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .top-hud {
+        top: 10px;
+        left: 12px;
+        right: 12px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+      .brand-pill {
+        padding: 8px 14px;
+        border-radius: 18px;
+      }
+      .brand-pill h1 {
+        font-size: 16.5px;
+      }
+      .brand-pill p {
+        font-size: 11.5px;
+      }
+      .hud-actions {
+        justify-content: flex-start;
+        gap: 6px;
+      }
+      .btn-paper {
+        font-size: 12.5px;
+        padding: 6px 11px;
+        border-radius: 14px;
+      }
+      .bottom-bar {
+        bottom: 10px;
+        padding: 6px 10px;
+        gap: 6px;
+        border-radius: 18px;
+      }
+      .room-badge {
+        font-size: 11.5px;
+      }
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .input-paper,
+    .textarea-paper,
+    .select-paper {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: 14.5px;
+      color: var(--ink);
+      background: #fffdf9;
+      border: 2px solid rgba(62, 47, 40, 0.45);
+      border-radius: 14px;
+      padding: 10px 12px;
+      outline: none;
+    }
+
+    .input-paper:focus,
+    .textarea-paper:focus,
+    .select-paper:focus {
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(224, 122, 136, 0.22);
+    }
+
+    .textarea-paper {
+      min-height: 116px;
+      resize: vertical;
+      line-height: 1.65;
+    }
+
+    .random-critter-preview {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: #fffdf9;
+      border: 2px dashed rgba(62, 47, 40, 0.35);
+      border-radius: 18px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .random-critter-preview .art-box {
+      width: 100px;
+      height: 100px;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .random-critter-preview .art-box svg {
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      filter: drop-shadow(0 6px 8px rgba(62, 47, 40, 0.16));
+    }
+
+    .owner-choice-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .owner-choice-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .owner-choice-btn {
+      font-family: var(--font-hand);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      background: #fffdf9;
+      border: 2.5px solid rgba(62, 47, 40, 0.38);
+      border-radius: 16px;
+      padding: 10px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .owner-choice-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--ink);
+    }
+
+    .owner-choice-btn.active-pig {
+      background: #ffe3e9;
+      border-color: var(--ink);
+      box-shadow: 0 4px 0 var(--ink);
+    }
+
+    .owner-choice-btn.active-cat {
+      background: #e6e2f0;
+      border-color: var(--ink);
+      box-shadow: 0 4px 0 var(--ink);
+    }
+
+    .random-critter-preview .meta {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .random-critter-preview .meta .title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .random-critter-preview .meta .desc {
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      font-family: var(--font-body);
+      margin-bottom: 8px;
+    }
+
+    .color-swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .swatch {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2.5px solid var(--ink);
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.14s ease;
+    }
+
+    .swatch.active {
+      transform: scale(1.14);
+      box-shadow: 0 0 0 3px #fffdf8, 0 0 0 5.5px var(--ink);
+    }
+
+    .canvas-wrap {
+      background: #fffdf9;
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      padding: 10px;
+    }
+
+    .canvas-tools {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .pen-colors {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .pen-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      cursor: pointer;
+    }
+
+    .pen-dot.active {
+      transform: scale(1.18);
+      box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ink);
+    }
+
+    #drawCanvas {
+      width: 100%;
+      height: 170px;
+      border-radius: 12px;
+      border: 1.5px dashed rgba(62, 47, 40, 0.35);
+      background:
+        radial-gradient(rgba(110, 90, 79, 0.09) 0.7px, transparent 0.7px),
+        linear-gradient(180deg, #fffdf9 0%, #fcf8f0 100%);
+      background-size: 10px 10px, 100% 100%;
+      touch-action: none;
+      cursor: crosshair;
+      display: block;
+    }
+
+    .handwriting-pencil {
+      letter-spacing: 0.2px;
+      text-shadow:
+        0.4px 0.5px 0 rgba(62, 47, 40, 0.28),
+        -0.3px -0.2px 0 rgba(62, 47, 40, 0.14);
+    }
+
+    .handwriting-colored-pencil {
+      letter-spacing: 0.3px;
+      text-shadow:
+        0.5px 0.6px 0 rgba(217, 91, 114, 0.22),
+        -0.4px 0.2px 0 rgba(79, 134, 198, 0.16);
+    }
+
+    .letter-sheet {
+      border: 2.5px solid var(--ink);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: inset 0 0 0 6px rgba(255, 255, 255, 0.45), 0 8px 20px rgba(62, 47, 40, 0.12);
+    }
+
+    .letter-sheet.edge-deckle {
+      border-style: dashed;
+    }
+
+    .letter-sheet.edge-lace {
+      box-shadow: inset 0 0 0 2px rgba(62, 47, 40, 0.25), 0 0 0 4px var(--paper-cream), 0 0 0 6px rgba(62, 47, 40, 0.35);
+    }
+
+    .letter-top-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .letter-body-text {
+      white-space: pre-wrap;
+      line-height: 1.8;
+      font-size: 17px;
+      margin: 12px 0 16px;
+      word-break: break-word;
+    }
+
+    .letter-drawing-img {
+      max-width: 100%;
+      max-height: 220px;
+      border-radius: 12px;
+      border: 2px solid rgba(62, 47, 40, 0.3);
+      background: #fff;
+      display: block;
+      margin: 10px 0 14px;
+    }
+
+    .music-embed-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1.5px dashed rgba(62, 47, 40, 0.35);
+    }
+
+    .gallery-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+      gap: 10px;
+      max-height: 54vh;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .gallery-item {
+      border: 2px solid rgba(62, 47, 40, 0.28);
+      border-radius: 14px;
+      padding: 8px 6px;
+      text-align: center;
+      background: #fffdf9;
+      opacity: 0.45;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .gallery-item.unlocked {
+      opacity: 1;
+      border-color: var(--ink);
+      cursor: pointer;
+    }
+
+    .gallery-item.unlocked:hover {
+      transform: translateY(-2px);
+      background: #fff7e8;
+    }
+
+    .gallery-item .code {
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: 4px;
+      color: var(--ink-soft);
+    }
+
+
+    .new-bell-tag {
+      position: absolute;
+      top: -10px;
+      right: -4px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #fff4b8;
+      border: 2px solid var(--ink);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      line-height: 1;
+      box-shadow: 0 3px 7px rgba(62, 47, 40, 0.22);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .meadow-write-btn {
+      position: fixed;
+      bottom: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 42;
+      font-size: 13.5px;
+      padding: 7px 15px;
+      border-radius: 16px;
+      background: #ffd9e0;
+      box-shadow: 0 4px 0 var(--ink), 0 8px 18px rgba(62, 47, 40, 0.16);
+    }
+
+    .meadow-write-btn:hover {
+      background: #ffc7d2;
+      transform: translateX(-50%) translateY(-1px);
+    }
+
+    .meadow-write-btn:active {
+      transform: translateX(-50%) translateY(3px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+
+    @media (max-width: 600px) {
+      .meadow-write-btn {
+        bottom: 64px;
+        font-size: 12.5px;
+        padding: 6px 13px;
+      }
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%) translateY(12px);
+      background: var(--ink);
+      color: #fffdf8;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+    <defs>
+      <filter id="handDrawnInk" x="-18%" y="-18%" width="136%" height="136%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="17" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.6" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="sky-layer" aria-hidden="true">
+    <div class="sun-disc"></div>
+    <div class="paper-cloud c1"></div>
+    <div class="paper-cloud c2"></div>
+  </div>
+
+  <main class="meadow-stage" id="meadowStage" aria-label="ทุ่งดอกไม้จดหมายรัก">
+    <div class="hill hill-back"></div>
+    <div class="hill hill-mid"></div>
+    <div class="hill hill-front"></div>
+    <div class="scenery-layer" id="sceneryLayer"></div>
+    <div class="characters-layer" id="charactersLayer"></div>
+  </main>
+
+  <header class="top-hud">
+    <div class="brand-pill">
+      <h1><span>🐷</span> ทุ่งดอกไม้จดหมายรัก <span>🐈‍⬛</span></h1>
+      <p id="meadowStats">ภาพวาดลายเส้นแฮนด์เมดหมูจิ๋ว (จดหมายถึงพ่อหมู) &amp; แมวดำจิ๋ว (จดหมายถึงแม่หมู) 400 แบบ</p>
+    </div>
+    <div class="hud-actions">
+      <button type="button" class="btn-paper" id="changeRoomBtn">🔑 ห้องคู่รัก: <strong id="roomLabel">PIGCAT123</strong> <span id="syncStatusTag" style="font-size:11px;padding:1px 6px;border-radius:999px;background:#e3f6e8;color:#256d3b;">⚡ เรียลไทม์</span></button>
+      <button type="button" class="btn-paper" id="openGalleryBtn">📖 สมุดสะสม 400 แบบ</button>
+      <button type="button" class="btn-paper" id="copyInviteBtn">🔗 คัดลอกลิงก์ห้อง</button>
+      <button type="button" class="btn-paper" id="toggleSoundBtn">🔔 เสียง: เปิด</button>
+    </div>
+  </header>
+
+  <button type="button" class="btn-paper meadow-write-btn" id="openComposeBtn">✉️ เขียนจดหมาย</button>
+  <button type="button" class="btn-paper" id="seedDemoBtn" style="position:fixed;bottom:14px;right:14px;z-index:40;font-size:12px;padding:6px 11px;opacity:0.92;">🌱 +10 ฉบับ</button>
+
+  <!-- Compose Modal -->
+  <div class="modal-backdrop" id="composeModal" role="dialog" aria-modal="true" aria-labelledby="composeTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="composeTitle">เขียนจดหมายใหม่ลงทุ่งหญ้า</h2>
+        <button type="button" class="close-btn" id="closeComposeBtn" aria-label="ปิด">✕</button>
+      </div>
+
+      <div class="owner-choice-row" role="group" aria-label="เลือกผู้รับจดหมาย">
+        <button type="button" class="owner-choice-btn active-pig" id="chooseDadPigBtn" data-species="pig">
+          <span>🐷</span> เขียนถึงพ่อหมู
+        </button>
+        <button type="button" class="owner-choice-btn" id="chooseMomCatBtn" data-species="cat">
+          <span>🐈‍⬛</span> เขียนถึงแม่หมู
+        </button>
+      </div>
+
+      <form id="letterForm">
+        <div class="field-group">
+          <label for="senderInput">จาก (ผู้เขียน — ไม่บังคับ)</label>
+          <input type="text" id="senderInput" class="input-paper" placeholder="เว้นว่างได้ หรือพิมพ์ชื่อ/คำเรียก" maxlength="30" />
+        </div>
+
+        <div class="field-group">
+          <label for="messageInput">ข้อความในจดหมาย</label>
+          <textarea id="messageInput" class="textarea-paper" placeholder="เขียนความในใจ ส่งกำลังใจ หรือเรื่องน่ารักวันนี้..." required></textarea>
+        </div>
+
+        <div class="form-grid">
+          <div class="field-group">
+            <label>เลือกสีกระดาษจดหมาย</label>
+            <div class="color-swatches" id="paperSwatches"></div>
+          </div>
+          <div class="field-group">
+            <label for="edgeSelect">ขอบกระดาษ &amp; ฟอนต์ลายมือ</label>
+            <div style="display:flex;gap:8px;">
+              <select id="edgeSelect" class="select-paper">
+                <option value="clean">ขอบกระดาษเรียบ</option>
+                <option value="deckle">ขอบกระดาษประ</option>
+                <option value="lace">ขอบกระดาษซ้อน</option>
+              </select>
+              <select id="fontSelect" class="select-paper">
+                <option value="pencil">ลายมือน่ารักกลมๆ (Mali)</option>
+                <option value="colored-pencil">ลายมือดินสอสีพาสเทล</option>
+                <option value="cute-round">ลายมือโค้งมน (Pattaya)</option>
+                <option value="soft-note">ลายมือสมุดโน้ต (Krub)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>วาดรูปใส่กระดาษ (ไม่บังคับ)</label>
+          <div class="canvas-wrap">
+            <div class="canvas-tools">
+              <div class="pen-colors" id="penColors"></div>
+              <div style="display:flex;gap:6px;align-items:center;">
+                <input type="range" id="penSize" min="2" max="10" value="3" title="ขนาดหัวปากกา" />
+                <button type="button" class="btn-paper" id="clearCanvasBtn" style="padding:5px 10px;font-size:12px;">ล้างรูป</button>
+              </div>
+            </div>
+            <canvas id="drawCanvas" width="580" height="170"></canvas>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="musicInput">ฝังเพลงลงจดหมาย (ลิงก์ YouTube, Spotify หรือเลือกเพลงในตัว)</label>
+          <div class="form-grid" style="margin-bottom:8px;">
+            <select id="presetMusicSelect" class="select-paper">
+              <option value="none">ไม่ใส่เพลงประกอบ</option>
+              <option value="lofi-meadow">🎶 กล่องดนตรียามเช้าในทุ่งหญ้า (ในตัว)</option>
+              <option value="warm-breeze">🎶 สายลมอุ่นพัดผ่านดอกไม้ (ในตัว)</option>
+            </select>
+            <input type="text" id="musicInput" class="input-paper" placeholder="วางลิงก์ YouTube หรือ Spotify..." />
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px;">
+          <button type="button" class="btn-paper" id="cancelComposeBtn">ยกเลิก</button>
+          <button type="submit" class="btn-paper btn-primary">🌿 ปล่อยจดหมายลงทุ่ง</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Read Letter Modal -->
+  <div class="modal-backdrop" id="readModal" role="dialog" aria-modal="true" aria-labelledby="readModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="readModalTitle">จดหมายรักจากทุ่งหญ้า</h2>
+        <button type="button" class="close-btn" id="closeReadBtn" aria-label="ปิด">✕</button>
+      </div>
+      <div id="readLetterContainer"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;flex-wrap:wrap;gap:8px;">
+        <button type="button" class="btn-paper" id="deleteLetterBtn" style="background:#ffe5e5;">🗑️ เก็บจดหมายออก</button>
+        <button type="button" class="btn-paper btn-primary" id="closeReadFooterBtn">ปิดหน้าต่าง</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gallery Modal -->
+  <div class="modal-backdrop" id="galleryModal" role="dialog" aria-modal="true" aria-labelledby="galleryTitle">
+    <div class="modal-card" style="max-width:780px;">
+      <div class="modal-header">
+        <h2 id="galleryTitle">สมุดสะสมภาพวาดลายเส้น 400 แบบ</h2>
+        <button type="button" class="close-btn" id="closeGalleryBtn" aria-label="ปิด">✕</button>
+      </div>
+      <div class="gallery-tabs">
+        <button type="button" class="btn-paper btn-primary" id="tabPigBtn">🐷 หมูจิ๋ว (200 แบบ)</button>
+        <button type="button" class="btn-paper" id="tabCatBtn">🐈‍⬛ แมวดำจิ๋ว (200 แบบ)</button>
+        <span id="galleryCountText" style="align-self:center;font-size:13px;color:var(--ink-soft);margin-left:auto;"></span>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const PAPER_THEMES = [
+        { id: 'cream', name: 'ครีมวนิลา', bg: '#fdf8ef', accent: '#e8d7b7' },
+        { id: 'sakura', name: 'ชมพูซากุระ', bg: '#fff0f3', accent: '#f7c8d2' },
+        { id: 'matcha', name: 'เขียวมัทฉะ', bg: '#f1f8ee', accent: '#c5e0b8' },
+        { id: 'sky', name: 'ฟ้าละมุน', bg: '#eef7fc', accent: '#c2e0f2' },
+        { id: 'butter', name: 'เหลืองเนย', bg: '#fff9e6', accent: '#f5e1a4' },
+        { id: 'lavender', name: 'ม่วงลาเวนเดอร์', bg: '#f5f0fc', accent: '#d8c8f2' }
+      ];
+
+      const PEN_COLORS = ['#57524f', '#e07a88', '#689bd2', '#6da879', '#e29e44', '#9478bd'];
+
+      const POSES = [
+        'นั่งเอียงคอ',
+        'นอนกลิ้งหงายท้อง',
+        'กระโดดดีใจ',
+        'แอบหลังพุ่มดอกไม้',
+        'นอนหลับมีฟองอากาศ',
+        'กอดซองจดหมายรัก',
+        'ยืนกางแขนอ้อน',
+        'หมอบคลานดมดอกไม้',
+        'นั่งหันหลังเหลียวคอมอง',
+        'กอดหัวใจดวงโต'
+      ];
+
+      const EXPRESSIONS = [
+        'ยิ้มตาหยี',
+        'ตาแป๋วอ้อน',
+        'แก้มแดงเขิน',
+        'หลับพริ้มฝันดี',
+        'ทำปากจู๋น่ารัก'
+      ];
+
+      const ACCESSORIES = [
+        'โบว์ริบบิ้นจิ๋ว',
+        'ดอกไม้ทัดหู',
+        'ผ้าพันคอไหมพรม',
+        'มงกุฎดอกไม้เล็ก'
+      ];
+
+      const STORAGE_PREFIX = 'pig_cat_meadow_v5_';
+      const SEEN_PREFIX = 'pig_cat_seen_v5_';
+      const SYNC_URL_KEY = 'pig_cat_sync_endpoint_v1';
+      const AUTO_RELAY_BASE = 'https://ntfy.sh';
+      let seenLetterIds = new Set();
+      function getRoomFromUrl() {
+        try {
+          const qRoom = new URLSearchParams(window.location.search).get('room');
+          if (qRoom && qRoom.trim()) return qRoom.trim().toUpperCase().slice(0, 24);
+          const hMatch = window.location.hash.match(/room=([A-Za-z0-9_-]{1,24})/i);
+          if (hMatch && hMatch[1]) return hMatch[1].toUpperCase();
+        } catch (_) {}
+        return '';
+      }
+      let currentRoom = getRoomFromUrl() || localStorage.getItem('pig_cat_current_room') || 'PIGCAT123';
+      let syncEndpoint = localStorage.getItem(SYNC_URL_KEY) || '';
+      let roomChannel = null;
+      let isSyncingRemote = false;
+      let lastRelayMsgId = '';
+      let soundEnabled = localStorage.getItem('pig_cat_sound') !== 'false';
+      let letters = [];
+      let draftCritter = null;
+      let gallerySpecies = 'pig';
+      let activeReadingLetter = null;
+      let audioCtx = null;
+      let bgmTimer = null;
+
+      const meadowStage = document.getElementById('meadowStage');
+      const sceneryLayer = document.getElementById('sceneryLayer');
+      const charactersLayer = document.getElementById('charactersLayer');
+      const meadowStats = document.getElementById('meadowStats');
+      const roomLabel = document.getElementById('roomLabel');
+      const toastBox = document.getElementById('toastBox');
+
+      function showToast(msg) {
+        toastBox.textContent = msg;
+        toastBox.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toastBox.classList.remove('show'), 2400);
+      }
+
+      function playCritterSound(species) {
+        if (!soundEnabled) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          if (species === 'pig') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(260, now);
+            osc.frequency.exponentialRampToValueAtTime(340, now + 0.09);
+            osc.frequency.exponentialRampToValueAtTime(230, now + 0.22);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.11, now + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.25);
+          } else {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(520, now);
+            osc.frequency.exponentialRampToValueAtTime(690, now + 0.12);
+            osc.frequency.exponentialRampToValueAtTime(460, now + 0.32);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.09, now + 0.05);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.35);
+          }
+        } catch (_) {}
+      }
+
+      function stopPresetMusic() {
+        if (bgmTimer) {
+          clearInterval(bgmTimer);
+          bgmTimer = null;
+        }
+      }
+
+      function startPresetMusic(preset) {
+        stopPresetMusic();
+        if (!preset || preset === 'none') return;
+        const notesMeadow = [523.25, 659.25, 783.99, 659.25, 587.33, 783.99, 880.0, 783.99];
+        const notesBreeze = [440.0, 523.25, 659.25, 587.33, 523.25, 493.88, 523.25, 392.0];
+        const seq = preset === 'warm-breeze' ? notesBreeze : notesMeadow;
+        let idx = 0;
+        const playStep = () => {
+          try {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(seq[idx % seq.length], now);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.045, now + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.65);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.68);
+            idx++;
+          } catch (_) {}
+        };
+        playStep();
+        bgmTimer = setInterval(playStep, 720);
+      }
+
+      function decodeCritterVariant(species, variantNumber) {
+        const clamped = Math.max(1, Math.min(200, Number(variantNumber) || 1));
+        const zeroIdx = clamped - 1;
+        const poseIdx = zeroIdx % POSES.length;
+        const exprIdx = Math.floor(zeroIdx / POSES.length) % EXPRESSIONS.length;
+        const accIdx = Math.floor(zeroIdx / (POSES.length * EXPRESSIONS.length)) % ACCESSORIES.length;
+        const code = '#' + String(clamped).padStart(3, '0');
+        return {
+          species,
+          variantNumber: clamped,
+          code,
+          poseIndex: poseIdx,
+          poseName: POSES[poseIdx],
+          exprIndex: exprIdx,
+          exprName: EXPRESSIONS[exprIdx],
+          accIndex: accIdx,
+          accName: ACCESSORIES[accIdx],
+          label: `${species === 'pig' ? 'หมูจิ๋ว' : 'แมวดำจิ๋ว'} ${code} · ${POSES[poseIdx]}`
+        };
+      }
+
+      let selectedSpecies = 'pig';
+
+      function pickRandomCritterForSpecies(species, excludeId = null) {
+        const sp = species === 'cat' ? 'cat' : 'pig';
+        let num = Math.floor(Math.random() * 200) + 1;
+        if (excludeId && `${sp}-${num}` === excludeId) {
+          num = (num % 200) + 1;
+        }
+        return {
+          ...decodeCritterVariant(sp, num),
+          critterKey: `${sp}-${num}`
+        };
+      }
+
+      function pickRandomCritter(excludeId = null) {
+        const species = Math.random() < 0.5 ? 'pig' : 'cat';
+        return pickRandomCritterForSpecies(species, excludeId);
+      }
+
+      const chooseDadPigBtn = document.getElementById('chooseDadPigBtn');
+      const chooseMomCatBtn = document.getElementById('chooseMomCatBtn');
+
+      function syncOwnerButtons(species) {
+        selectedSpecies = species === 'cat' ? 'cat' : 'pig';
+        chooseDadPigBtn.classList.toggle('active-pig', selectedSpecies === 'pig');
+        chooseDadPigBtn.classList.toggle('active-cat', false);
+        chooseMomCatBtn.classList.toggle('active-cat', selectedSpecies === 'cat');
+        chooseMomCatBtn.classList.toggle('active-pig', false);
+      }
+
+      function renderStaticCritterSVG(species, variantNumber, size = 84) {
+        const v = decodeCritterVariant(species, variantNumber);
+        const ink = '#3e2f28';
+        const isPig = species === 'pig';
+
+        const bodyFill = isPig ? '#f9cad4' : '#4a4458';
+        const bodyShade = isPig ? '#eb9fb0' : '#332e3d';
+        const earFill = isPig ? '#f4b6c3' : '#3d3749';
+        const innerEar = isPig ? '#e5869b' : '#d49aa8';
+        const snoutFill = isPig ? '#ff9eb3' : '#585168';
+
+        const tiltAngle =
+          v.poseIndex === 0 ? -7 :
+          v.poseIndex === 8 ? 5 :
+          v.poseIndex === 2 ? -3 : 0;
+
+        const isLying = v.poseIndex === 1 || v.poseIndex === 4 || v.poseIndex === 7;
+        const isBackView = v.poseIndex === 8;
+
+        let eyesSvg = '';
+        if (isBackView) {
+          eyesSvg = `
+            <path d="M40 31 Q43 28 46 31" fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round"/>
+            <path d="M54 31 Q57 28 60 31" fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round"/>
+          `;
+        } else if (v.exprIndex === 3 || v.poseIndex === 4) {
+          eyesSvg = `
+            <path d="M38 35 Q42 38 46 35" fill="none" stroke="${ink}" stroke-width="2.1" stroke-linecap="round"/>
+            <path d="M54 35 Q58 38 62 35" fill="none" stroke="${ink}" stroke-width="2.1" stroke-linecap="round"/>
+          `;
+        } else if (v.exprIndex === 0) {
+          eyesSvg = `
+            <path d="M38 36 Q42 31 46 36" fill="none" stroke="${ink}" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M54 36 Q58 31 62 36" fill="none" stroke="${ink}" stroke-width="2.2" stroke-linecap="round"/>
+          `;
+        } else {
+          const eyeColor = isPig ? ink : '#d9e89b';
+          eyesSvg = `
+            <circle cx="42" cy="35" r="3.4" fill="${eyeColor}" stroke="${ink}" stroke-width="1.4"/>
+            <circle cx="58" cy="35" r="3.4" fill="${eyeColor}" stroke="${ink}" stroke-width="1.4"/>
+            <circle cx="43.1" cy="33.9" r="1.1" fill="#fff"/>
+            <circle cx="59.1" cy="33.9" r="1.1" fill="#fff"/>
+          `;
+        }
+
+        let noseMouthSvg = '';
+        if (!isBackView) {
+          if (isPig) {
+            noseMouthSvg = `
+              <ellipse cx="50" cy="40" rx="6.2" ry="4.3" fill="${snoutFill}" stroke="${ink}" stroke-width="1.8"/>
+              <circle cx="48" cy="40" r="1.2" fill="${ink}"/>
+              <circle cx="52" cy="40" r="1.2" fill="${ink}"/>
+              <path d="M46 46 Q50 49.5 54 46" fill="none" stroke="${ink}" stroke-width="1.8" stroke-linecap="round"/>
+            `;
+          } else {
+            noseMouthSvg = `
+              <polygon points="50,38.5 47.6,41.2 52.4,41.2" fill="#e898a8" stroke="${ink}" stroke-width="1.3"/>
+              <path d="M45.5 43.5 Q47.8 46.2 50 43.5 Q52.2 46.2 54.5 43.5" fill="none" stroke="${ink}" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="30" y1="39" x2="38" y2="40" stroke="${ink}" stroke-width="1.4" stroke-linecap="round"/>
+              <line x1="30" y1="43" x2="38" y2="42.5" stroke="${ink}" stroke-width="1.4" stroke-linecap="round"/>
+              <line x1="70" y1="39" x2="62" y2="40" stroke="${ink}" stroke-width="1.4" stroke-linecap="round"/>
+              <line x1="70" y1="43" x2="62" y2="42.5" stroke="${ink}" stroke-width="1.4" stroke-linecap="round"/>
+            `;
+          }
+        }
+
+        const blushSvg = !isBackView && (v.exprIndex === 2 || isPig) ? `
+          <ellipse cx="35.5" cy="41.5" rx="4.2" ry="2.2" fill="#ff8fa3" opacity="0.52"/>
+          <ellipse cx="64.5" cy="41.5" rx="4.2" ry="2.2" fill="#ff8fa3" opacity="0.52"/>
+        ` : '';
+
+        let propSvg = '';
+        if (v.poseIndex === 5) {
+          propSvg = `
+            <g transform="translate(38, 55)">
+              <rect x="0" y="0" width="24" height="16" rx="3" fill="#fffdf8" stroke="${ink}" stroke-width="1.8"/>
+              <path d="M0 1 L12 9 L24 1" fill="none" stroke="${ink}" stroke-width="1.5"/>
+              <circle cx="12" cy="9" r="2.6" fill="#e07a88"/>
+            </g>
+          `;
+        } else if (v.poseIndex === 9) {
+          propSvg = `
+            <path d="M50 71 C41 64 36 56 42 51 C46 48 49.5 51 50 53.5 C50.5 51 54 48 58 51 C64 56 59 64 50 71 Z"
+                  fill="#eb6b83" stroke="${ink}" stroke-width="1.8"/>
+          `;
+        } else if (v.poseIndex === 4) {
+          propSvg = `
+            <circle cx="67" cy="23" r="3" fill="rgba(255,255,255,0.75)" stroke="${ink}" stroke-width="1.3"/>
+            <circle cx="73" cy="15" r="4.5" fill="rgba(255,255,255,0.75)" stroke="${ink}" stroke-width="1.3"/>
+          `;
+        }
+
+        let accSvg = '';
+        if (v.accIndex === 0) {
+          accSvg = `
+            <g transform="translate(50, 52)">
+              <polygon points="-10,-4 0,1 -10,6" fill="#e87a90" stroke="${ink}" stroke-width="1.6"/>
+              <polygon points="10,-4 0,1 10,6" fill="#e87a90" stroke="${ink}" stroke-width="1.6"/>
+              <circle cx="0" cy="1" r="2.8" fill="#f7c8d2" stroke="${ink}" stroke-width="1.5"/>
+            </g>
+          `;
+        } else if (v.accIndex === 1) {
+          accSvg = `
+            <g transform="translate(63, 21)">
+              <circle cx="0" cy="-4" r="3.4" fill="#ffe082" stroke="${ink}" stroke-width="1.4"/>
+              <circle cx="3.8" cy="-1" r="3.4" fill="#ffe082" stroke="${ink}" stroke-width="1.4"/>
+              <circle cx="2.4" cy="3.2" r="3.4" fill="#ffe082" stroke="${ink}" stroke-width="1.4"/>
+              <circle cx="-2.4" cy="3.2" r="3.4" fill="#ffe082" stroke="${ink}" stroke-width="1.4"/>
+              <circle cx="-3.8" cy="-1" r="3.4" fill="#ffe082" stroke="${ink}" stroke-width="1.4"/>
+              <circle cx="0" cy="0" r="2.2" fill="#e07a88"/>
+            </g>
+          `;
+        } else if (v.accIndex === 2) {
+          accSvg = `
+            <path d="M36 51 Q50 56 64 51 L63 56 Q50 61 37 56 Z" fill="#f2b880" stroke="${ink}" stroke-width="1.7"/>
+            <path d="M56 55 L59 66 L53 65 L52 56" fill="#f2b880" stroke="${ink}" stroke-width="1.7"/>
+          `;
+        } else {
+          accSvg = `
+            <path d="M35 21 Q50 15 65 21" fill="none" stroke="#85b868" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="40" cy="19" r="3" fill="#ff9eb3" stroke="${ink}" stroke-width="1.2"/>
+            <circle cx="50" cy="17" r="3.4" fill="#ffe082" stroke="${ink}" stroke-width="1.2"/>
+            <circle cx="60" cy="19" r="3" fill="#9bd0f5" stroke="${ink}" stroke-width="1.2"/>
+          `;
+        }
+
+        const earsSvg = isPig ? `
+          <path d="M35 25 L27 14 L42 21 Z" fill="${earFill}" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M35 24 L30 17 L40 21.5 Z" fill="${innerEar}"/>
+          <path d="M65 25 L73 14 L58 21 Z" fill="${earFill}" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M65 24 L70 17 L60 21.5 Z" fill="${innerEar}"/>
+        ` : `
+          <polygon points="33,27 28,11 44,21" fill="${earFill}" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>
+          <polygon points="34,25 31,15 41,21.5" fill="${innerEar}"/>
+          <polygon points="67,27 72,11 56,21" fill="${earFill}" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>
+          <polygon points="66,25 69,15 59,21.5" fill="${innerEar}"/>
+        `;
+
+        const tailSvg = isPig ? `
+          <path d="M69 65 C76 63 77 56 72 56 C69 56 69 60 73 60" fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round"/>
+        ` : `
+          <path d="M69 66 C79 62 81 49 74 45 C70 43 68 47 71 49" fill="none" stroke="${bodyFill}" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M69 66 C79 62 81 49 74 45 C70 43 68 47 71 49" fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round"/>
+        `;
+
+        const bodyShape = isLying ? `
+          <ellipse cx="50" cy="63" rx="22" ry="12" fill="${bodyFill}" stroke="${ink}" stroke-width="2.1"/>
+          <ellipse cx="50" cy="68" rx="15" ry="5" fill="${bodyShade}" opacity="0.45"/>
+          <circle cx="34" cy="72" r="4" fill="${bodyFill}" stroke="${ink}" stroke-width="1.9"/>
+          <circle cx="66" cy="72" r="4" fill="${bodyFill}" stroke="${ink}" stroke-width="1.9"/>
+        ` : `
+          <ellipse cx="50" cy="61" rx="18" ry="14.5" fill="${bodyFill}" stroke="${ink}" stroke-width="2.1"/>
+          <path d="M36 66 Q50 74 64 66" fill="none" stroke="${bodyShade}" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+          <ellipse cx="40" cy="75" rx="5.5" ry="3.5" fill="${bodyFill}" stroke="${ink}" stroke-width="1.9"/>
+          <ellipse cx="60" cy="75" rx="5.5" ry="3.5" fill="${bodyFill}" stroke="${ink}" stroke-width="1.9"/>
+        `;
+
+        const hatchLines = `
+          <g stroke="${ink}" stroke-width="1" opacity="0.34" stroke-linecap="round">
+            <line x1="38" y1="47" x2="41" y2="50"/>
+            <line x1="42" y1="47" x2="45" y2="50"/>
+            <line x1="55" y1="47" x2="58" y2="50"/>
+            <line x1="59" y1="47" x2="62" y2="50"/>
+            <line x1="37" y1="73" x2="41" y2="73"/>
+            <line x1="59" y1="73" x2="63" y2="73"/>
+          </g>
+        `;
+
+        return `
+          <svg width="${size}" height="${size}" viewBox="0 0 100 92" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${v.label}" style="background:transparent !important;background-color:transparent !important;">
+            <ellipse cx="50" cy="80" rx="24" ry="5" fill="rgba(62,47,40,0.17)"/>
+            <g transform="rotate(${tiltAngle} 50 48)" filter="url(#handDrawnInk)">
+              ${tailSvg}
+              ${bodyShape}
+              ${earsSvg}
+              <ellipse cx="50" cy="36" rx="19.5" ry="15.5" fill="${bodyFill}" stroke="${ink}" stroke-width="2.1"/>
+              ${hatchLines}
+              ${blushSvg}
+              ${eyesSvg}
+              ${noseMouthSvg}
+              ${accSvg}
+              ${propSvg}
+            </g>
+          </svg>
+        `;
+      }
+
+      function populateSceneryFlowers() {
+        sceneryLayer.innerHTML = '';
+        const palettes = [
+          ['#fffdf7', '#ffd166'],
+          ['#ffd6e0', '#ff8fa3'],
+          ['#e2ece9', '#90be6d'],
+          ['#fff3b0', '#f9844a']
+        ];
+        const count = 26;
+        for (let i = 0; i < count; i++) {
+          const leftPct = 4 + ((i * 37) % 92);
+          const topPct = 52 + ((i * 19) % 44);
+          const scale = 0.65 + ((i % 4) * 0.14);
+          const [petal, center] = palettes[i % palettes.length];
+          const el = document.createElement('div');
+          el.className = 'paper-flower';
+          el.style.left = leftPct + '%';
+          el.style.top = topPct + '%';
+          el.style.transform = `translate(-50%, -100%) scale(${scale.toFixed(2)})`;
+          el.innerHTML = `
+            <svg width="28" height="36" viewBox="0 0 28 36" fill="none">
+              <path d="M14 16 Q13 26 14 35" stroke="#5b8c52" stroke-width="2.2" stroke-linecap="round"/>
+              <ellipse cx="10" cy="28" rx="4.5" ry="2.2" transform="rotate(-24 10 28)" fill="#7bb26e" stroke="#3e2f28" stroke-width="1.2"/>
+              <circle cx="14" cy="8" r="4.5" fill="${petal}" stroke="#3e2f28" stroke-width="1.3"/>
+              <circle cx="19.5" cy="12" r="4.5" fill="${petal}" stroke="#3e2f28" stroke-width="1.3"/>
+              <circle cx="17.5" cy="18" r="4.5" fill="${petal}" stroke="#3e2f28" stroke-width="1.3"/>
+              <circle cx="10.5" cy="18" r="4.5" fill="${petal}" stroke="#3e2f28" stroke-width="1.3"/>
+              <circle cx="8.5" cy="12" r="4.5" fill="${petal}" stroke="#3e2f28" stroke-width="1.3"/>
+              <circle cx="14" cy="13.5" r="3.4" fill="${center}" stroke="#3e2f28" stroke-width="1.2"/>
+            </svg>
+          `;
+          sceneryLayer.appendChild(el);
+        }
+      }
+
+      function computeMeadowPosition(index, total) {
+        // Golden-angle + Halton-like quasi-random scatter across meadow & hills without diagonal lines
+        const fract = (x) => x - Math.floor(x);
+        const halton = (idx, base) => {
+          let f = 1;
+          let r = 0;
+          let n = idx + 1;
+          while (n > 0) {
+            f = f / base;
+            r = r + f * (n % base);
+            n = Math.floor(n / base);
+          }
+          return r;
+        };
+
+        const hx = halton(index + 3, 2);
+        const hy = halton(index + 5, 3);
+        const jitterX = ((index * 29) % 11 - 5) * 0.011;
+        const jitterY = ((index * 43) % 9 - 4) * 0.012;
+
+        let xNorm = 0.08 + fract(hx + index * 0.381966) * 0.84 + jitterX;
+        let yNorm = 0.42 + fract(hy + index * 0.618034) * 0.44 + jitterY;
+
+        xNorm = Math.max(0.08, Math.min(0.92, xNorm));
+        yNorm = Math.max(0.41, Math.min(0.86, yNorm));
+
+        const depthRatio = (yNorm - 0.41) / 0.45;
+        const sizePx = Math.round(62 + depthRatio * 30);
+        const zIndex = 10 + Math.round(depthRatio * 30) + (index % 4);
+        return {
+          leftPct: (xNorm * 100).toFixed(2) + '%',
+          topPct: (yNorm * 100).toFixed(2) + '%',
+          sizePx,
+          zIndex
+        };
+      }
+
+      function getRoomStorageKey(room) {
+        return STORAGE_PREFIX + encodeURIComponent(room.trim().toUpperCase() || 'PIGCAT123');
+      }
+
+      function createSampleLetters() {
+        const samples = [
+          {
+            id: 'demo-1',
+            sender: 'คนข้างๆ',
+            recipient: 'ที่รัก',
+            message: 'วันนี้ลมเย็นดีนะ ปล่อยหมูจิ๋วมาเดินเล่นในทุ่งหญ้าไว้รอก่อน เดี๋ยวเย็นนี้ค่อยคุยกันยาวๆ นะ',
+            paperTheme: 'sakura',
+            edgeStyle: 'deckle',
+            fontStyle: 'pencil',
+            drawingData: '',
+            musicType: 'preset',
+            musicValue: 'lofi-meadow',
+            critter: decodeCritterVariant('pig', 14),
+            createdAt: Date.now() - 3600000 * 4
+          },
+          {
+            id: 'demo-2',
+            sender: 'เค้าเอง',
+            recipient: 'คุณแฟน',
+            message: 'ส่งแมวดำจิ๋วมาแอบมองในทุ่งดอกไม้ อย่าลืมพักผ่อนและดูแลตัวเองด้วยนะคนเก่ง',
+            paperTheme: 'matcha',
+            edgeStyle: 'clean',
+            fontStyle: 'charm',
+            drawingData: '',
+            musicType: 'none',
+            musicValue: '',
+            critter: decodeCritterVariant('cat', 29),
+            createdAt: Date.now() - 3600000 * 2
+          }
+        ];
+        return samples.map((item) => ({
+          ...item,
+          critter: {
+            ...item.critter,
+            critterKey: `${item.critter.species}-${item.critter.variantNumber}`
+          }
+        }));
+      }
+
+      function getSeenStorageKey(room) {
+        return SEEN_PREFIX + encodeURIComponent(room.trim().toUpperCase() || 'PIGCAT123');
+      }
+
+      function loadSeenIds() {
+        try {
+          const rawSeen = localStorage.getItem(getSeenStorageKey(currentRoom));
+          const arr = rawSeen ? JSON.parse(rawSeen) : [];
+          seenLetterIds = new Set(Array.isArray(arr) ? arr : []);
+        } catch (_) {
+          seenLetterIds = new Set();
+        }
+      }
+
+      function saveSeenIds() {
+        localStorage.setItem(getSeenStorageKey(currentRoom), JSON.stringify(Array.from(seenLetterIds)));
+      }
+
+      function markLetterAsSeen(letterId) {
+        if (!letterId || seenLetterIds.has(letterId)) return;
+        seenLetterIds.add(letterId);
+        saveSeenIds();
+      }
+
+      function loadRoomLetters() {
+        roomLabel.textContent = currentRoom;
+        localStorage.setItem('pig_cat_current_room', currentRoom);
+        const tag = document.getElementById('syncStatusTag');
+        if (tag) {
+          tag.textContent = syncEndpoint ? '☁️ เซิร์ฟเวอร์ส่วนตัว' : '🌐 ออนไลน์อัตโนมัติ';
+        }
+        setupRoomChannel();
+        loadSeenIds();
+        const raw = localStorage.getItem(getRoomStorageKey(currentRoom));
+        if (!raw) {
+          letters = [];
+        } else {
+          try {
+            const parsed = JSON.parse(raw);
+            letters = Array.isArray(parsed) ? parsed : [];
+          } catch (_) {
+            letters = [];
+          }
+        }
+        renderMeadow();
+        pullRoomLettersRemote(false);
+      }
+
+      function getAutoTopicName() {
+        const cleanRoom = (currentRoom || 'PIGCAT123').replace(/[^A-Za-z0-9_-]/g, '').toLowerCase() || 'pigcat123';
+        return `pigcat_meadow_v5_${cleanRoom}`;
+      }
+
+      function getRemoteRoomUrl() {
+        if (!syncEndpoint) return '';
+        const base = syncEndpoint.replace(/\/+$/, '');
+        const code = encodeURIComponent(currentRoom.trim().toUpperCase() || 'PIGCAT123');
+        return `${base}/room_${code}.json`;
+      }
+
+      function mergeLettersByNewest(localList, remoteList) {
+        const map = new Map();
+        [...(Array.isArray(remoteList) ? remoteList : []), ...(Array.isArray(localList) ? localList : [])].forEach((item) => {
+          if (!item || !item.id) return;
+          const prev = map.get(item.id);
+          if (!prev || (item.createdAt || 0) >= (prev.createdAt || 0)) {
+            map.set(item.id, item);
+          }
+        });
+        return Array.from(map.values()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+      }
+
+      async function pushRoomLettersRemote(listToPush) {
+        const customUrl = getRemoteRoomUrl();
+        if (customUrl) {
+          try {
+            await fetch(customUrl, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                room: currentRoom,
+                updatedAt: Date.now(),
+                letters: listToPush
+              })
+            });
+          } catch (_) {}
+          return;
+        }
+
+        // Built-in zero-config relay (no account or setup required)
+        try {
+          const topic = getAutoTopicName();
+          // Strip large base64 drawing if needed so relay payload stays compact & fast
+          const compactList = listToPush.map((item) => ({
+            ...item,
+            drawingData: item.drawingData && item.drawingData.length > 90000 ? '' : item.drawingData
+          }));
+          await fetch(`${AUTO_RELAY_BASE}/${topic}`, {
+            method: 'POST',
+            body: JSON.stringify({
+              room: currentRoom,
+              updatedAt: Date.now(),
+              letters: compactList
+            })
+          });
+        } catch (_) {}
+      }
+
+      async function pullRoomLettersRemote(notifyOnNew = true) {
+        if (isSyncingRemote) return;
+        isSyncingRemote = true;
+        try {
+          const customUrl = getRemoteRoomUrl();
+          if (customUrl) {
+            const res = await fetch(customUrl + '?t=' + Date.now(), { cache: 'no-store' });
+            if (res.ok) {
+              const data = await res.json();
+              const remoteLetters = Array.isArray(data) ? data : data?.letters;
+              if (Array.isArray(remoteLetters)) {
+                const prevIds = new Set(letters.map((x) => x.id));
+                const merged = mergeLettersByNewest(letters, remoteLetters);
+                if (JSON.stringify(letters) !== JSON.stringify(merged)) {
+                  letters = merged;
+                  localStorage.setItem(getRoomStorageKey(currentRoom), JSON.stringify(letters));
+                  renderMeadow();
+                  const newlyArrived = merged.filter((x) => !prevIds.has(x.id));
+                  if (notifyOnNew && newlyArrived.length > 0) {
+                    const last = newlyArrived[newlyArrived.length - 1];
+                    const who = last.critter?.species === 'cat' ? 'แมวดำจิ๋ว' : 'หมูจิ๋ว';
+                    playCritterSound(last.critter?.species || 'pig');
+                    showToast(`🔔 มีจดหมายใหม่มาถึงแล้ว! (${who} ${last.critter?.code || ''})`);
+                  }
+                }
+              }
+            }
+            return;
+          }
+
+          // Built-in zero-config relay polling
+          const topic = getAutoTopicName();
+          const res = await fetch(`${AUTO_RELAY_BASE}/${topic}/json?poll=1&since=30m`, { cache: 'no-store' });
+          if (res.ok) {
+            const text = await res.text();
+            const lines = text.trim().split('\n').filter(Boolean);
+            let latestLetters = null;
+            for (const line of lines) {
+              try {
+                const evt = JSON.parse(line);
+                if (evt && evt.event === 'message' && typeof evt.message === 'string') {
+                  const payload = JSON.parse(evt.message);
+                  if (Array.isArray(payload?.letters)) {
+                    latestLetters = payload.letters;
+                  }
+                }
+              } catch (_) {}
+            }
+            if (Array.isArray(latestLetters)) {
+              const prevIds = new Set(letters.map((x) => x.id));
+              const merged = mergeLettersByNewest(letters, latestLetters);
+              if (JSON.stringify(letters) !== JSON.stringify(merged)) {
+                letters = merged;
+                localStorage.setItem(getRoomStorageKey(currentRoom), JSON.stringify(letters));
+                renderMeadow();
+                const newlyArrived = merged.filter((x) => !prevIds.has(x.id));
+                if (notifyOnNew && newlyArrived.length > 0) {
+                  const last = newlyArrived[newlyArrived.length - 1];
+                  const who = last.critter?.species === 'cat' ? 'แมวดำจิ๋ว' : 'หมูจิ๋ว';
+                  playCritterSound(last.critter?.species || 'pig');
+                  showToast(`🔔 มีจดหมายใหม่มาถึงแล้ว! (${who} ${last.critter?.code || ''})`);
+                }
+              }
+            }
+          }
+        } catch (_) {}
+        finally {
+          isSyncingRemote = false;
+        }
+      }
+
+      function setupRoomChannel() {
+        if (roomChannel) {
+          try { roomChannel.close(); } catch (_) {}
+          roomChannel = null;
+        }
+        if ('BroadcastChannel' in window) {
+          roomChannel = new BroadcastChannel('pig_cat_room_' + (currentRoom.trim().toUpperCase() || 'PIGCAT123'));
+          roomChannel.onmessage = (ev) => {
+            if (!ev?.data) return;
+            if (ev.data.type === 'letters_updated') {
+              const prevIds = new Set(letters.map((x) => x.id));
+              const raw = localStorage.getItem(getRoomStorageKey(currentRoom));
+              if (raw) {
+                try {
+                  const parsed = JSON.parse(raw);
+                  if (Array.isArray(parsed)) {
+                    letters = parsed;
+                    renderMeadow();
+                    const newlyArrived = parsed.filter((x) => !prevIds.has(x.id));
+                    if (newlyArrived.length > 0) {
+                      const last = newlyArrived[newlyArrived.length - 1];
+                      const who = last.critter?.species === 'cat' ? 'แมวดำจิ๋ว' : 'หมูจิ๋ว';
+                      playCritterSound(last.critter?.species || 'pig');
+                      showToast(`🔔 มีจดหมายใหม่มาถึงแล้ว! (${who} ${last.critter?.code || ''})`);
+                    }
+                  }
+                } catch (_) {}
+              }
+            }
+          };
+        }
+      }
+
+      function saveRoomLetters() {
+        localStorage.setItem(getRoomStorageKey(currentRoom), JSON.stringify(letters));
+        if (roomChannel) {
+          try {
+            roomChannel.postMessage({ type: 'letters_updated', room: currentRoom, at: Date.now() });
+          } catch (_) {}
+        }
+        pushRoomLettersRemote(letters);
+      }
+
+      function renderMeadow() {
+        charactersLayer.innerHTML = '';
+        let pigCount = 0;
+        let catCount = 0;
+
+        letters.forEach((item, idx) => {
+          const sp = item.critter?.species === 'cat' ? 'cat' : 'pig';
+          const num = item.critter?.variantNumber || 1;
+          if (sp === 'pig') pigCount++;
+          else catCount++;
+
+          const pos = computeMeadowPosition(idx, letters.length);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'letter-critter';
+          btn.style.left = pos.leftPct;
+          btn.style.top = pos.topPct;
+          btn.style.zIndex = String(pos.zIndex);
+          btn.setAttribute('aria-label', `เปิดจดหมายจาก ${item.sender} ถึง ${item.recipient}`);
+
+          const badgeTagClass = sp === 'pig' ? 'tag-pig' : 'tag-cat';
+          const badgeTagName = sp === 'pig' ? 'หมูจิ๋ว' : 'แมวดำจิ๋ว';
+
+          const isNewUnread = !seenLetterIds.has(item.id);
+          const bellHtml = isNewUnread ? `<span class="new-bell-tag" title="จดหมายใหม่ยังไม่ได้อ่าน" aria-label="จดหมายใหม่">🔔</span>` : '';
+
+          btn.innerHTML = `
+            ${bellHtml}
+            <div class="critter-badge">
+              <span class="tag-type ${badgeTagClass}">${badgeTagName} #${String(num).padStart(3, '0')}</span>
+              <span>${isNewUnread ? '🔔 จดหมายใหม่ · ' : ''}ถึง ${escapeHtml(item.recipient)}</span>
+            </div>
+            ${renderStaticCritterSVG(sp, num, pos.sizePx)}
+          `;
+
+          btn.addEventListener('click', () => {
+            markLetterAsSeen(item.id);
+            renderMeadow();
+            playCritterSound(sp);
+            openReadModal(item);
+          });
+
+          charactersLayer.appendChild(btn);
+        });
+
+        meadowStats.textContent = `จดหมายในทุ่ง ${letters.length} ฉบับ (หมูจิ๋ว ${pigCount} · แมวดำจิ๋ว ${catCount}) · ภาพวาดลายเส้น 400 แบบ`;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // Compose & Drawing Canvas
+      const composeModal = document.getElementById('composeModal');
+      const paperSwatches = document.getElementById('paperSwatches');
+      const penColors = document.getElementById('penColors');
+      const penSizeInput = document.getElementById('penSize');
+      const drawCanvas = document.getElementById('drawCanvas');
+      const drawCtx = drawCanvas.getContext('2d');
+      let selectedPaperId = PAPER_THEMES[0].id;
+      let selectedPenColor = PEN_COLORS[0];
+      let isDrawing = false;
+      let hasDrawnOnCanvas = false;
+
+      function initSwatches() {
+        paperSwatches.innerHTML = '';
+        PAPER_THEMES.forEach((p) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'swatch' + (p.id === selectedPaperId ? ' active' : '');
+          b.style.background = p.bg;
+          b.title = p.name;
+          b.setAttribute('aria-label', 'สีกระดาษ ' + p.name);
+          b.addEventListener('click', () => {
+            selectedPaperId = p.id;
+            paperSwatches.querySelectorAll('.swatch').forEach((el) => el.classList.remove('active'));
+            b.classList.add('active');
+          });
+          paperSwatches.appendChild(b);
+        });
+
+        penColors.innerHTML = '';
+        PEN_COLORS.forEach((col) => {
+          const d = document.createElement('button');
+          d.type = 'button';
+          d.className = 'pen-dot' + (col === selectedPenColor ? ' active' : '');
+          d.style.background = col;
+          d.setAttribute('aria-label', 'สีปากกา ' + col);
+          d.addEventListener('click', () => {
+            selectedPenColor = col;
+            penColors.querySelectorAll('.pen-dot').forEach((el) => el.classList.remove('active'));
+            d.classList.add('active');
+          });
+          penColors.appendChild(d);
+        });
+      }
+
+      function clearDrawingCanvas() {
+        drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
+        hasDrawnOnCanvas = false;
+      }
+
+      function getCanvasPoint(e) {
+        const rect = drawCanvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        const scaleX = drawCanvas.width / rect.width;
+        const scaleY = drawCanvas.height / rect.height;
+        return {
+          x: (clientX - rect.left) * scaleX,
+          y: (clientY - rect.top) * scaleY
+        };
+      }
+
+      let lastStrokePt = null;
+
+      function hexToRgba(hex, alpha) {
+        const clean = hex.replace('#', '');
+        const num = parseInt(clean, 16);
+        const r = (num >> 16) & 255;
+        const g = (num >> 8) & 255;
+        const b = num & 255;
+        return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+      }
+
+      function startStroke(e) {
+        e.preventDefault();
+        isDrawing = true;
+        hasDrawnOnCanvas = true;
+        lastStrokePt = getCanvasPoint(e);
+        drawCtx.beginPath();
+        drawCtx.arc(lastStrokePt.x, lastStrokePt.y, Math.max(1.2, (Number(penSizeInput.value) || 3) * 0.45), 0, Math.PI * 2);
+        drawCtx.fillStyle = hexToRgba(selectedPenColor, 0.85);
+        drawCtx.fill();
+      }
+
+      function moveStroke(e) {
+        if (!isDrawing || !lastStrokePt) return;
+        e.preventDefault();
+        const pt = getCanvasPoint(e);
+        const baseW = Number(penSizeInput.value) || 3;
+
+        // Soft core pencil stroke
+        drawCtx.beginPath();
+        drawCtx.moveTo(lastStrokePt.x, lastStrokePt.y);
+        drawCtx.lineTo(pt.x, pt.y);
+        drawCtx.strokeStyle = hexToRgba(selectedPenColor, 0.78);
+        drawCtx.lineWidth = baseW;
+        drawCtx.lineCap = 'round';
+        drawCtx.lineJoin = 'round';
+        drawCtx.stroke();
+
+        // Colored pencil / graphite grain speckles along the segment
+        const dx = pt.x - lastStrokePt.x;
+        const dy = pt.y - lastStrokePt.y;
+        const dist = Math.hypot(dx, dy);
+        const steps = Math.max(1, Math.floor(dist / 2.5));
+        for (let i = 0; i <= steps; i++) {
+          const t = steps === 0 ? 0 : i / steps;
+          const sx = lastStrokePt.x + dx * t + (Math.random() - 0.5) * baseW * 0.9;
+          const sy = lastStrokePt.y + dy * t + (Math.random() - 0.5) * baseW * 0.9;
+          drawCtx.fillStyle = hexToRgba(selectedPenColor, 0.24 + Math.random() * 0.25);
+          drawCtx.fillRect(sx, sy, 1.4, 1.4);
+        }
+
+        lastStrokePt = pt;
+      }
+
+      function endStroke() {
+        if (!isDrawing) return;
+        isDrawing = false;
+        lastStrokePt = null;
+      }
+
+      drawCanvas.addEventListener('pointerdown', startStroke);
+      drawCanvas.addEventListener('pointermove', moveStroke);
+      window.addEventListener('pointerup', endStroke);
+      document.getElementById('clearCanvasBtn').addEventListener('click', clearDrawingCanvas);
+
+      function openComposeModal() {
+        syncOwnerButtons(selectedSpecies);
+        document.getElementById('senderInput').value = '';
+        document.getElementById('messageInput').value = '';
+        document.getElementById('musicInput').value = '';
+        document.getElementById('presetMusicSelect').value = 'none';
+        clearDrawingCanvas();
+        composeModal.classList.add('open');
+        document.getElementById('messageInput').focus();
+      }
+
+      chooseDadPigBtn.addEventListener('click', () => syncOwnerButtons('pig'));
+      chooseMomCatBtn.addEventListener('click', () => syncOwnerButtons('cat'));
+
+      function closeComposeModal() {
+        composeModal.classList.remove('open');
+      }
+
+      document.getElementById('openComposeBtn').addEventListener('click', openComposeModal);
+      document.getElementById('closeComposeBtn').addEventListener('click', closeComposeModal);
+      document.getElementById('cancelComposeBtn').addEventListener('click', closeComposeModal);
+
+      function parseMusicLink(rawUrl, presetVal) {
+        const trimmed = (rawUrl || '').trim();
+        if (trimmed) {
+          const ytMatch =
+            trimmed.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{6,})/);
+          if (ytMatch) {
+            return {
+              musicType: 'youtube',
+              musicValue: `https://www.youtube.com/embed/${ytMatch[1]}`
+            };
+          }
+          const spMatch = trimmed.match(/open\.spotify\.com\/(track|playlist|album|episode)\/([A-Za-z0-9]+)/);
+          if (spMatch) {
+            return {
+              musicType: 'spotify',
+              musicValue: `https://open.spotify.com/embed/${spMatch[1]}/${spMatch[2]}`
+            };
+          }
+          return { musicType: 'link', musicValue: trimmed };
+        }
+        if (presetVal && presetVal !== 'none') {
+          return { musicType: 'preset', musicValue: presetVal };
+        }
+        return { musicType: 'none', musicValue: '' };
+      }
+
+      document.getElementById('letterForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const sender = document.getElementById('senderInput').value.trim();
+        const recipient = selectedSpecies === 'cat' ? 'แม่หมู' : 'พ่อหมู';
+        const message = document.getElementById('messageInput').value.trim();
+        if (!message) return;
+
+        const edgeStyle = document.getElementById('edgeSelect').value;
+        const fontStyle = document.getElementById('fontSelect').value;
+        const musicInfo = parseMusicLink(
+          document.getElementById('musicInput').value,
+          document.getElementById('presetMusicSelect').value
+        );
+        const drawingData = hasDrawnOnCanvas ? drawCanvas.toDataURL('image/png') : '';
+
+        const chosenCritter = pickRandomCritterForSpecies(selectedSpecies);
+        const newLetter = {
+          id: 'ltr-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          sender,
+          recipient,
+          message,
+          paperTheme: selectedPaperId,
+          edgeStyle,
+          fontStyle,
+          drawingData,
+          ...musicInfo,
+          critter: chosenCritter,
+          createdAt: Date.now()
+        };
+
+        letters.push(newLetter);
+        saveRoomLetters();
+        renderMeadow();
+        closeComposeModal();
+        playCritterSound(chosenCritter.species);
+        showToast(`ปล่อยจดหมายถึง${recipient} พร้อมสุ่ม ${chosenCritter.species === 'pig' ? 'หมูจิ๋ว' : 'แมวดำจิ๋ว'} ${chosenCritter.code} ลงทุ่งแล้ว!`);
+      });
+
+      // Read Modal
+      const readModal = document.getElementById('readModal');
+      const readLetterContainer = document.getElementById('readLetterContainer');
+
+      function openReadModal(item) {
+        activeReadingLetter = item;
+        const paper = PAPER_THEMES.find((p) => p.id === item.paperTheme) || PAPER_THEMES[0];
+        const edgeClass =
+          item.edgeStyle === 'deckle'
+            ? 'edge-deckle'
+            : item.edgeStyle === 'lace'
+            ? 'edge-lace'
+            : '';
+        const fontFamilyCss =
+          item.fontStyle === 'cute-round' || item.fontStyle === 'charm'
+            ? 'var(--font-charm)'
+            : item.fontStyle === 'soft-note'
+            ? 'var(--font-body)'
+            : 'var(--font-hand)';
+        const pencilStyleClass =
+          item.fontStyle === 'colored-pencil'
+            ? 'handwriting-colored-pencil'
+            : item.fontStyle === 'soft-note'
+            ? ''
+            : 'handwriting-pencil';
+
+        const sp = item.critter?.species === 'cat' ? 'cat' : 'pig';
+        const num = item.critter?.variantNumber || 1;
+        const decoded = decodeCritterVariant(sp, num);
+        const dateStr = new Date(item.createdAt || Date.now()).toLocaleString('th-TH', {
+          dateStyle: 'medium',
+          timeStyle: 'short'
+        });
+
+        let musicHtml = '';
+        if (item.musicType === 'youtube') {
+          musicHtml = `
+            <div class="music-embed-box">
+              <div style="font-size:12.5px;font-weight:700;margin-bottom:6px;">🎵 เพลงประกอบจาก YouTube</div>
+              <iframe width="100%" height="175" style="border:0;border-radius:10px;" src="${escapeHtml(item.musicValue)}" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+            </div>
+          `;
+        } else if (item.musicType === 'spotify') {
+          musicHtml = `
+            <div class="music-embed-box">
+              <div style="font-size:12.5px;font-weight:700;margin-bottom:6px;">🎵 เพลงประกอบจาก Spotify</div>
+              <iframe width="100%" height="152" style="border:0;border-radius:12px;" src="${escapeHtml(item.musicValue)}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+            </div>
+          `;
+        } else if (item.musicType === 'preset') {
+          const labelName =
+            item.musicValue === 'warm-breeze'
+              ? 'สายลมอุ่นพัดผ่านดอกไม้'
+              : 'กล่องดนตรียามเช้าในทุ่งหญ้า';
+          musicHtml = `
+            <div class="music-embed-box" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+              <div>
+                <div style="font-size:13px;font-weight:700;">🎶 ${escapeHtml(labelName)}</div>
+                <div style="font-size:12px;color:var(--ink-soft);">เสียงบรรเลงในตัว</div>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="btn-paper" id="playPresetBtn" style="padding:5px 11px;font-size:12px;">▶ เล่นเพลง</button>
+                <button type="button" class="btn-paper" id="stopPresetBtn" style="padding:5px 11px;font-size:12px;">⏹ หยุด</button>
+              </div>
+            </div>
+          `;
+        } else if (item.musicType === 'link' && item.musicValue) {
+          musicHtml = `
+            <div class="music-embed-box">
+              <a href="${escapeHtml(item.musicValue)}" target="_blank" rel="noopener noreferrer" style="color:var(--ink);font-weight:700;">🔗 เปิดลิงก์เพลงประกอบ</a>
+            </div>
+          `;
+        }
+
+        const drawingHtml = item.drawingData
+          ? `<img src="${item.drawingData}" alt="รูปวาดในจดหมาย" class="letter-drawing-img" />`
+          : '';
+
+        readLetterContainer.innerHTML = `
+          <div class="letter-sheet ${edgeClass} ${pencilStyleClass}" style="background:${paper.bg};font-family:${fontFamilyCss};">
+            <div class="letter-top-row">
+              <div>${renderStaticCritterSVG(sp, num, 86)}</div>
+              <div>
+                <div style="font-size:13px;color:var(--ink-soft);">
+                  ${sp === 'pig' ? 'หมูจิ๋ว' : 'แมวดำจิ๋ว'} ${decoded.code} · ${decoded.poseName}
+                </div>
+                <div style="font-size:18px;font-weight:700;margin-top:2px;">
+                  ${item.sender ? `ถึง ${escapeHtml(item.recipient)} — จาก ${escapeHtml(item.sender)}` : `ถึง ${escapeHtml(item.recipient)}`}
+                </div>
+                <div style="font-size:12px;color:var(--ink-soft);margin-top:2px;">${escapeHtml(dateStr)}</div>
+              </div>
+            </div>
+            <div class="letter-body-text">${escapeHtml(item.message)}</div>
+            ${drawingHtml}
+            ${musicHtml}
+          </div>
+        `;
+
+        if (item.musicType === 'preset') {
+          document.getElementById('playPresetBtn')?.addEventListener('click', () => {
+            startPresetMusic(item.musicValue);
+            showToast('กำลังเล่นเพลงบรรเลง');
+          });
+          document.getElementById('stopPresetBtn')?.addEventListener('click', () => {
+            stopPresetMusic();
+            showToast('หยุดเพลงแล้ว');
+          });
+          startPresetMusic(item.musicValue);
+        } else if (item.musicType === 'youtube' || item.musicType === 'spotify') {
+          const iframeEl = readLetterContainer.querySelector('iframe');
+          if (iframeEl && item.musicType === 'youtube') {
+            const sep = item.musicValue.includes('?') ? '&' : '?';
+            iframeEl.src = item.musicValue + sep + 'autoplay=1';
+          }
+        }
+
+        readModal.classList.add('open');
+      }
+
+      function closeReadModal() {
+        stopPresetMusic();
+        readModal.classList.remove('open');
+        activeReadingLetter = null;
+      }
+
+      document.getElementById('closeReadBtn').addEventListener('click', closeReadModal);
+      document.getElementById('closeReadFooterBtn').addEventListener('click', closeReadModal);
+      document.getElementById('deleteLetterBtn').addEventListener('click', () => {
+        if (!activeReadingLetter) return;
+        letters = letters.filter((l) => l.id !== activeReadingLetter.id);
+        saveRoomLetters();
+        renderMeadow();
+        closeReadModal();
+        showToast('เก็บจดหมายออกจากทุ่งแล้ว');
+      });
+
+      // Gallery Modal (400 designs: 200 pigs + 200 cats)
+      const galleryModal = document.getElementById('galleryModal');
+      const galleryGrid = document.getElementById('galleryGrid');
+      const galleryCountText = document.getElementById('galleryCountText');
+      const tabPigBtn = document.getElementById('tabPigBtn');
+      const tabCatBtn = document.getElementById('tabCatBtn');
+
+      function renderGallery() {
+        const unlockedMap = new Map();
+        letters.forEach((item) => {
+          if (item.critter?.species === gallerySpecies && item.critter?.variantNumber) {
+            unlockedMap.set(Number(item.critter.variantNumber), item);
+          }
+        });
+
+        galleryCountText.textContent =
+          `ปลดล็อกแล้ว ${unlockedMap.size} / 200 แบบ (${gallerySpecies === 'pig' ? 'หมูจิ๋ว' : 'แมวดำจิ๋ว'})`;
+
+        galleryGrid.innerHTML = '';
+        for (let i = 1; i <= 200; i++) {
+          const matchedLetter = unlockedMap.get(i);
+          const isUnlocked = Boolean(matchedLetter);
+          const codeStr = '#' + String(i).padStart(3, '0');
+          const cell = document.createElement('div');
+          cell.className = 'gallery-item' + (isUnlocked ? ' unlocked' : '');
+          cell.innerHTML = `
+            ${renderStaticCritterSVG(gallerySpecies, i, 64)}
+            <div class="code">${codeStr} ${isUnlocked ? '✓' : ''}</div>
+          `;
+          if (isUnlocked) {
+            cell.title = `เปิดจดหมายของแบบ ${codeStr}`;
+            cell.addEventListener('click', () => {
+              galleryModal.classList.remove('open');
+              openReadModal(matchedLetter);
+            });
+          }
+          galleryGrid.appendChild(cell);
+        }
+      }
+
+      document.getElementById('openGalleryBtn').addEventListener('click', () => {
+        renderGallery();
+        galleryModal.classList.add('open');
+      });
+      document.getElementById('closeGalleryBtn').addEventListener('click', () => {
+        galleryModal.classList.remove('open');
+      });
+      tabPigBtn.addEventListener('click', () => {
+        gallerySpecies = 'pig';
+        tabPigBtn.classList.add('btn-primary');
+        tabCatBtn.classList.remove('btn-primary');
+        renderGallery();
+      });
+      tabCatBtn.addEventListener('click', () => {
+        gallerySpecies = 'cat';
+        tabCatBtn.classList.add('btn-primary');
+        tabPigBtn.classList.remove('btn-primary');
+        renderGallery();
+      });
+
+      // Room & Demo Actions
+      document.getElementById('changeRoomBtn').addEventListener('click', () => {
+        const nextRoom = prompt('กรอกรหัสห้องคู่รัก (ใช้รหัสเดียวกัน 2 คน):', currentRoom);
+        if (nextRoom && nextRoom.trim()) {
+          currentRoom = nextRoom.trim().toUpperCase().slice(0, 24);
+        }
+        const nextUrl = prompt(
+          'ลิงก์เซิร์ฟเวอร์ซิงก์ข้ามเครื่อง/ข้ามเครือข่าย (เว้นว่างได้หากเปิดในเบราว์เซอร์เดียวกัน):',
+          syncEndpoint
+        );
+        if (nextUrl !== null) {
+          syncEndpoint = nextUrl.trim();
+          localStorage.setItem(SYNC_URL_KEY, syncEndpoint);
+        }
+        loadRoomLetters();
+        showToast('อัปเดตห้องคู่รัก ' + currentRoom + ' แล้ว');
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+          loadRoomLetters();
+        }
+      });
+      window.addEventListener('focus', () => {
+        pullRoomLettersRemote(true);
+      });
+      setInterval(() => {
+        if (!document.hidden) {
+          pullRoomLettersRemote(true);
+          if (false) {
+            const prevIds = new Set(letters.map((x) => x.id));
+            const raw = localStorage.getItem(getRoomStorageKey(currentRoom));
+            if (raw) {
+              try {
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed) && JSON.stringify(parsed) !== JSON.stringify(letters)) {
+                  letters = parsed;
+                  renderMeadow();
+                  const newlyArrived = parsed.filter((x) => !prevIds.has(x.id));
+                  if (newlyArrived.length > 0) {
+                    const last = newlyArrived[newlyArrived.length - 1];
+                    const who = last.critter?.species === 'cat' ? 'แมวดำจิ๋ว' : 'หมูจิ๋ว';
+                    playCritterSound(last.critter?.species || 'pig');
+                    showToast(`🔔 มีจดหมายใหม่มาถึงแล้ว! (${who} ${last.critter?.code || ''})`);
+                  }
+                }
+              } catch (_) {}
+            }
+          }
+        }
+      }, 1000);
+
+      document.getElementById('seedDemoBtn').addEventListener('click', () => {
+        const notes = [
+          'แวะมาวางจดหมายให้ในทุ่งหญ้านะ',
+          'คิดถึงนะ ดูแลตัวเองด้วย',
+          'วันนี้ท้องฟ้าสวยมากเลย',
+          'ส่งกำลังใจให้เต็มๆ เลยนะ',
+          'ขอบคุณที่อยู่ข้างกันเสมอ'
+        ];
+        for (let i = 0; i < 10; i++) {
+          const picked = pickRandomCritter();
+          letters.push({
+            id: 'seed-' + Date.now() + '-' + i + '-' + Math.random().toString(36).slice(2, 5),
+            sender: i % 2 === 0 ? 'คนส่งรัก' : 'เค้าเอง',
+            recipient: i % 2 === 0 ? 'ที่รัก' : 'คุณแฟน',
+            message: notes[i % notes.length],
+            paperTheme: PAPER_THEMES[i % PAPER_THEMES.length].id,
+            edgeStyle: i % 3 === 0 ? 'deckle' : 'clean',
+            fontStyle: 'pencil',
+            drawingData: '',
+            musicType: 'none',
+            musicValue: '',
+            critter: picked,
+            createdAt: Date.now() + i * 1000
+          });
+        }
+        saveRoomLetters();
+        renderMeadow();
+        showToast('ปล่อยจดหมายเพิ่มอีก 10 ฉบับลงทุ่งแล้ว');
+      });
+
+      const toggleSoundBtn = document.getElementById('toggleSoundBtn');
+      function updateSoundButton() {
+        toggleSoundBtn.textContent = soundEnabled ? '🔔 เสียง: เปิด' : '🔕 เสียง: ปิด';
+      }
+      document.getElementById('copyInviteBtn').addEventListener('click', async () => {
+        const baseUrl = window.location.origin + window.location.pathname;
+        const shareUrl = `${baseUrl}?room=${encodeURIComponent(currentRoom)}`;
+        try {
+          await navigator.clipboard.writeText(shareUrl);
+          showToast('คัดลอกลิงก์ห้อง ' + currentRoom + ' แล้ว ส่งให้อีกคนเปิดได้เลย!');
+        } catch (_) {
+          prompt('คัดลอกลิงก์นี้ส่งให้อีกคนได้เลย:', shareUrl);
+        }
+      });
+
+      toggleSoundBtn.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        localStorage.setItem('pig_cat_sound', String(soundEnabled));
+        updateSoundButton();
+        showToast(soundEnabled ? 'เปิดเสียงเอฟเฟกต์แล้ว' : 'ปิดเสียงเอฟเฟกต์แล้ว');
+      });
+
+      window.addEventListener('storage', (e) => {
+        if (e.key === getRoomStorageKey(currentRoom)) {
+          loadRoomLetters();
+        }
+      });
+
+      initSwatches();
+      updateSoundButton();
+      populateSceneryFlowers();
+      loadRoomLetters();
+    })();
+  </script>
+</body>
+</html>
